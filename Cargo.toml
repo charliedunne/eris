@@ -1,4 +1,5 @@
 [workspace]
+resolver = "3"
 members = [
     "crates/eris-core",
     "crates/eris-models",
@@ -18,9 +19,5 @@ repository = "https://github.com/charliedunne/eris"
 
 [workspace.dependencies]
 eris-core = { path = "crates/eris-core" }
-eris-models = { path = "crates/eris-models" }
-eris-inference = { path = "crates/eris-inference" }
-eris-audio = { path = "crates/eris-audio" }
-eris-analysis = { path = "crates/eris-analysis" }
-eris-export = { path = "crates/eris-export" }
-eris-ui = { path = "crates/eris-ui" }
+# Inter-crate dependencies are added as crates start consuming each
+# other (models -> core, inference -> models, ui -> all, cli -> all).

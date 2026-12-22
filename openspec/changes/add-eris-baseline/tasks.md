@@ -13,11 +13,11 @@ then the suite is run. Every task states its verification.
 
 ## 2. Core: workspace, errors, config
 
-- [ ] 2.1 Write workspace verification tests from `specs/workspace/spec.md` scenarios (selection, containment, state persistence, unwritable folder); verify tests exist and fail before implementation
-- [ ] 2.2 Implement the workspace model (selection, initialization, `.eris/` state layout); verify workspace tests pass
-- [ ] 2.3 Implement strict containment enforcement (all writes guarded to the workspace); verify a filesystem-watching test proves no file is created outside the workspace during a simulated run
-- [ ] 2.4 Implement the typed error taxonomy (`ErisError`) with the 10 distinct classes; verify unit tests map every class to a distinct user message
-- [ ] 2.5 Implement settings and color-palette persistence inside the workspace; verify round-trip save/load test passes
+- [x] 2.1 Write workspace verification tests from `specs/workspace/spec.md` scenarios (selection, containment, state persistence, unwritable folder); verify tests exist and fail before implementation
+- [x] 2.2 Implement the workspace model (selection, initialization, `.eris/` state layout); verify workspace tests pass
+- [x] 2.3 Implement strict containment enforcement (all writes guarded to the workspace); verify a filesystem-watching test proves no file is created outside the workspace during a simulated run
+- [x] 2.4 Implement the typed error taxonomy (`ErisError`) with the 10 distinct classes; verify unit tests map every class to a distinct user message
+- [x] 2.5 Implement settings and color-palette persistence inside the workspace; verify round-trip save/load test passes
 
 ## 3. Model management
 

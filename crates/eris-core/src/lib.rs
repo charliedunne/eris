@@ -1,7 +1,12 @@
 //! Core primitives for eris.
 //!
-//! This crate holds the single source of truth for the project name and,
-//! in later tasks, the workspace model, error taxonomy, and configuration.
+//! This crate holds the single source of truth for the project name, the
+//! workspace model with strict data containment, the typed error
+//! taxonomy, and per-workspace settings.
+
+pub mod error;
+pub mod settings;
+pub mod workspace;
 
 /// Single source of truth for the project name.
 ///
