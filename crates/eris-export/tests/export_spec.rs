@@ -150,10 +150,12 @@ fn locked_target_reports_class_and_preserves_file() {
         "expected file-locked class, got {err:?}"
     );
 
-    // The existing file must be untouched.
+    // The existing file must be untouched. Release the lock first:
+    // Windows' LockFileEx blocks reads through other handles while
+    // locked (Unix locks do not) — the check is equivalent either way.
+    handle.unlock().ok();
     assert_eq!(fs::read(&target).expect("read"), known);
 
-    handle.unlock().ok();
     fs::remove_dir_all(&root).ok();
 }
 
