@@ -21,12 +21,12 @@ then the suite is run. Every task states its verification.
 
 ## 3. Model management
 
-- [ ] 3.1 Write verification tests from `specs/model-management/spec.md` scenarios (registry fields, hash verification, license gating, fail-closed validation, capability availability, removal); verify tests fail before implementation
-- [ ] 3.2 Implement the model registry with provenance metadata (origin, version, code license, weights license, author, capabilities) stored in the workspace; verify registry tests pass
-- [ ] 3.3 Implement explicit install flow with SHA-256 verification and mismatch rejection; verify install tests pass, including the tampered-file (incorrect hash) case
-- [ ] 3.4 Implement license-suitability gating (permissive OK, NC with explicit acceptance, unknown/incompatible blocked with explanation); verify gating tests pass
-- [ ] 3.5 Implement capability-driven category availability (enabled/disabled + explanations); verify availability tests pass, including "model installed later enables category"
-- [ ] 3.6 Implement model removal and update with re-verification; verify removal/update tests pass
+- [x] 3.1 Write verification tests from `specs/model-management/spec.md` scenarios (registry fields, hash verification, license gating, fail-closed validation, capability availability, removal); verify tests fail before implementation
+- [x] 3.2 Implement the model registry with provenance metadata (origin, version, code license, weights license, author, capabilities) stored in the workspace; verify registry tests pass
+- [x] 3.3 Implement explicit install flow with SHA-256 verification and mismatch rejection; verify install tests pass, including the tampered-file (incorrect hash) case
+- [x] 3.4 Implement license-suitability gating (permissive OK, NC with explicit acceptance, unknown/incompatible blocked with explanation); verify gating tests pass
+- [x] 3.5 Implement capability-driven category availability (enabled/disabled + explanations); verify availability tests pass, including "model installed later enables category"
+- [x] 3.6 Implement model removal and update with re-verification; verify removal/update tests pass
 
 ## 4. Inference layer
 

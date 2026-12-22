@@ -1,19 +1,29 @@
-//! PLACEHOLDER crate description (filled in by its implementation tasks).
+//! Model governance for eris: registry, explicit installation,
+//! SHA-256 verification, provenance/license metadata, fail-closed
+//! validation, and capability-based availability.
 
-/// Returns the application name, resolved through the single
-/// project-name constant defined in `eris-core`.
+pub mod category;
+pub mod install;
+pub mod license;
+pub mod registry;
+
+pub use install::is_usable;
+pub use license::license_status;
+
+use sha2::{Digest, Sha256};
+
+/// Computes the SHA-256 hash of the given data as a lowercase hex string.
 ///
-/// @return The application name.
-pub fn app_name() -> &'static str {
-    eris_core::PROJECT_NAME
-}
-
-#[cfg(test)]
-mod tests {
-    /// The application name must resolve through the single
-    /// project-name constant (no duplicated literals).
-    #[test]
-    fn app_name_resolves_through_core_constant() {
-        assert_eq!(crate::app_name(), eris_core::PROJECT_NAME);
+/// @param data The bytes to hash.
+/// @return The 64-character lowercase hex digest.
+#[must_use]
+pub fn sha256_hex(data: &[u8]) -> String {
+    let mut hasher = Sha256::new();
+    hasher.update(data);
+    let digest = hasher.finalize();
+    let mut out = String::with_capacity(64);
+    for byte in digest {
+        out.push_str(&format!("{byte:02x}"));
     }
+    out
 }
