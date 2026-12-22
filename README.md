@@ -36,6 +36,18 @@ cargo run -p eris-cli
 cargo test --workspace
 ```
 
+On machines without an x86_64 CPU with AVX2 support (Intel 2011+ /
+AMD 2017+), the prebuilt ONNX Runtime binaries used by the `onnx`
+feature crash at startup. Run the pure-logic test suite there with:
+
+```sh
+cargo test --workspace --no-default-features
+```
+
+(The `onnx` feature is verified in CI, which runs on AVX2-capable
+hardware. Exotic hosts can link a custom ONNX Runtime build via
+`ORT_LIB_PATH`.)
+
 ### Lint and format checks
 
 ```sh

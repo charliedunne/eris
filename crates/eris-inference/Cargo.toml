@@ -8,3 +8,24 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+eris-models.workspace = true
+ort = { version = "2.0.0-rc.15", optional = true }
+# Must match ort's ndarray version (0.17) for shape extraction.
+ndarray = { version = "0.17", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+# System information for device detection. AGPL-3.0; compatible with
+# eris' GPL-3.0 license (FSF: AGPL-3.0 code may be combined with GPL-3.0
+# works for distribution of the combination).
+sysinfo = "0.30"
+
+[features]
+default = ["onnx"]
+# ONNX Runtime inference backend. NOTE: ort's prebuilt binaries require
+# an x86_64 CPU with AVX2 (Intel 2011+/AMD 2017+); on older CPUs the
+# binary crashes at startup. Hosts without AVX2 can link a custom ONNX
+# Runtime build via ORT_LIB_PATH (ort-sys) instead.
+onnx = ["dep:ort", "dep:ndarray"]
+# Optional GPU runtimes — never bundled in the base CPU build (they are
+# distributed as optional packages; spec: compute-backends).
+cuda = ["onnx", "ort/cuda"]
+directml = ["onnx", "ort/directml"]

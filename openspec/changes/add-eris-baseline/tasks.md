@@ -30,11 +30,11 @@ then the suite is run. Every task states its verification.
 
 ## 4. Inference layer
 
-- [ ] 4.1 Write backend tests from `specs/compute-backends/spec.md` scenarios (detection, verified matrix, fallback, no silent GPU failure, device-independent output); verify tests fail before implementation
-- [ ] 4.2 Implement the `InferenceBackend` trait and CPU backend on ONNX Runtime (`ort`); verify a CPU session runs inference on a small test model
-- [ ] 4.3 Implement the model adapter interface (declared capabilities) and adapters for the baseline models (SCNet int8, KimberleyJSN MBR vocals, Basic Pitch, Kong piano); verify adapter conformance tests pass and each model's license/caveats are recorded in the registry
-- [ ] 4.4 Implement segmentation with context windows and crossfade reassembly; verify continuity test shows no boundary artifacts versus the reference implementation on a long test track
-- [ ] 4.5 Implement memory pre-check estimation; verify the insufficient-memory path produces the distinct error class and offers segmentation
+- [x] 4.1 Write backend tests from `specs/compute-backends/spec.md` scenarios (detection, verified matrix, fallback, no silent GPU failure, device-independent output); verify tests fail before implementation
+- [x] 4.2 Implement the `InferenceBackend` trait and CPU backend on ONNX Runtime (`ort`); verify a CPU session runs inference on a small test model
+- [x] 4.3 Implement the model adapter interface (declared capabilities) and adapters for the baseline models (SCNet int8, KimberleyJSN MBR vocals, Basic Pitch, Kong piano); verify adapter conformance tests pass and each model's license/caveats are recorded in the registry
+- [x] 4.4 Implement segmentation with context windows and crossfade reassembly; verify continuity test shows no boundary artifacts versus the reference implementation on a long test track
+- [x] 4.5 Implement memory pre-check estimation; verify the insufficient-memory path produces the distinct error class and offers segmentation
 - [ ] 4.6 Implement optional GPU providers (CUDA/DirectML) behind feature flags and the verified-backend matrix; verify the CPU-only build runs without GPU features and GPU feature compilation succeeds in CI
 
 ## 5. Audio engine
