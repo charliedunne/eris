@@ -9,9 +9,11 @@ repository.workspace = true
 [dependencies]
 eris-core.workspace = true
 eris-audio.workspace = true
+eris-analysis.workspace = true
 eris-separation.workspace = true
 eris-export.workspace = true
 eris-models.workspace = true
+serde_json = "1"
 
 [[bin]]
 name = "eris"

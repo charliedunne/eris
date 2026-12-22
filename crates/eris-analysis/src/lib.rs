@@ -1,4 +1,18 @@
-//! PLACEHOLDER crate description (filled in by its implementation tasks).
+//! Local DSP music analysis for eris: beats, tempo, meter, key,
+//! chords, song structure, and modulations — baseline-grade, computed
+//! fully locally, with honest estimation labels (spec: music-analysis).
+//!
+//! Note: the analysis is pure Rust DSP (no external model or C
+//! dependency). Every attribute is an estimate; methods and limitations
+//! are recorded in [`AnalysisResult::report_notes`] for the run report.
+
+pub mod analysis;
+pub mod dsp;
+
+pub use analysis::{
+    AnalysisResult, ChordQuality, ChordSegment, KeyEstimate, MeterEstimate, Mode, Modulation,
+    Section, SectionLabel, analyze,
+};
 
 /// Returns the application name, resolved through the single
 /// project-name constant defined in `eris-core`.

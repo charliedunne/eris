@@ -8,3 +8,4 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+serde = { version = "1", features = ["derive"] }

@@ -65,11 +65,11 @@ then the suite is run. Every task states its verification.
 
 ## 8. Music analysis (DSP baseline)
 
-- [ ] 8.1 Write tests from `specs/music-analysis/spec.md` scenarios (structure, chords, key, modulation estimate, meter estimate, honest quality labels); verify tests fail before implementation
-- [ ] 8.2 Implement beat/downbeat tracking on aubio; verify beat tests pass within tolerance on the reference track
-- [ ] 8.3 Implement chord and key detection via chroma template matching; verify chord tests pass on a known-progression reference track
-- [ ] 8.4 Implement structure segmentation via novelty functions; verify section detection (verse/chorus/bridge) passes on the reference track
-- [ ] 8.5 Implement meter and modulation heuristics with estimate labels; verify estimate-label tests pass and limitations appear in the run report
+- [x] 8.1 Write tests from `specs/music-analysis/spec.md` scenarios (structure, chords, key, modulation estimate, meter estimate, honest quality labels); verify tests fail before implementation
+- [x] 8.2 Implement beat/downbeat tracking on aubio; verify beat tests pass within tolerance on the reference track
+- [x] 8.3 Implement chord and key detection via chroma template matching; verify chord tests pass on a known-progression reference track
+- [x] 8.4 Implement structure segmentation via novelty functions; verify section detection (verse/chorus/bridge) passes on the reference track
+- [x] 8.5 Implement meter and modulation heuristics with estimate labels; verify estimate-label tests pass and limitations appear in the run report
 
 ## 9. User interface
 

@@ -26,6 +26,9 @@ fn print_usage() {
     println!("  verify-separation --workspace <dir> --input <audio>");
     println!("      Headless verification run: decodes the input, separates with");
     println!("      deterministic verification stages, writes stems + report.");
+    println!("  analyze --workspace <dir> --input <audio>");
+    println!("      Baseline musical analysis (beats, chords, key, structure, meter);");
+    println!("      every attribute is an estimate and recorded as such in the report.");
 }
 
 /// Checks the default audio output device and reports the result.
@@ -213,12 +216,145 @@ fn verify_separation(args: &[String]) -> ExitCode {
     ExitCode::SUCCESS
 }
 
+/// Mixes multi-channel samples down to mono (analysis operates on mono).
+fn mix_to_mono(samples: &[f32], channels: usize) -> Vec<f32> {
+    if channels <= 1 {
+        return samples.to_vec();
+    }
+    samples
+        .chunks(channels)
+        .map(|frame| frame.iter().sum::<f32>() / channels as f32)
+        .collect()
+}
+
+/// Runs the baseline musical analysis on an audio file and records the
+/// result (with honest estimation labels) as a report inside the
+/// workspace.
+fn analyze_cmd(args: &[String]) -> ExitCode {
+    let parsed = parse_args(args);
+    let get = |key: &str| {
+        parsed
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.clone())
+    };
+
+    let (Some(workspace), Some(input)) = (get("--workspace"), get("--input")) else {
+        eprintln!("usage: analyze --workspace <dir> --input <audio>");
+        return ExitCode::FAILURE;
+    };
+
+    // 1. Workspace.
+    let ws = match eris_core::workspace::Workspace::open(Path::new(&workspace)) {
+        Ok(ws) => ws,
+        Err(err) => {
+            eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
+            return ExitCode::FAILURE;
+        }
+    };
+
+    // 2. Decode the input.
+    let decoded = match eris_audio::decoder::decode_file(Path::new(&input)) {
+        Ok(d) => d,
+        Err(err) => {
+            eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
+            return ExitCode::FAILURE;
+        }
+    };
+    let mono = mix_to_mono(&decoded.samples, decoded.channels as usize);
+    println!(
+        "input: {} ({} Hz, {} ch, {} frames)",
+        input,
+        decoded.sample_rate,
+        decoded.channels,
+        mono.len()
+    );
+
+    // 3. Analyze (baseline DSP; every attribute is an estimate).
+    let result = match eris_analysis::analyze(&mono, decoded.sample_rate) {
+        Ok(r) => r,
+        Err(err) => {
+            eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
+            return ExitCode::FAILURE;
+        }
+    };
+
+    // 4. Report JSON inside the workspace (containment).
+    let run_id = format!(
+        "analysis-{}-{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0),
+        std::process::id()
+    );
+    let report = serde_json::json!({
+        "run_id": run_id,
+        "generated_unix": std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0),
+        "result": result,
+    });
+    let rel = PathBuf::from(".eris/reports").join(format!("{run_id}.json"));
+    match ws.write_file(
+        &rel,
+        serde_json::to_string_pretty(&report)
+            .unwrap_or_default()
+            .as_bytes(),
+    ) {
+        Ok(path) => println!("report: {}", path.display()),
+        Err(err) => eprintln!("WARNING: report not saved: {err}"),
+    }
+
+    // 5. Summary with honest labeling.
+    const NOTE_NAMES: [&str; 12] = [
+        "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+    ];
+    println!(
+        "method: {} | tempo: {:.1} BPM | beats: {} | meter: {}/{} (heuristic)",
+        result.method,
+        result.tempo_bpm,
+        result.beats.len(),
+        result.meter.beats_per_bar,
+        result.meter.beat_type
+    );
+    println!(
+        "key: {} {} (confidence {:.2}, estimate)",
+        NOTE_NAMES[result.key.tonic_class as usize % 12],
+        match result.key.mode {
+            eris_analysis::Mode::Major => "major",
+            eris_analysis::Mode::Minor => "minor",
+        },
+        result.key.confidence
+    );
+    println!(
+        "chords: {} segments | sections: {}",
+        result.chords.len(),
+        result.sections.len()
+    );
+    for s in &result.sections {
+        println!(
+            "  section [{:.2}s - {:.2}s]: {} (estimate)",
+            s.start_sec,
+            s.end_sec,
+            s.label.as_str()
+        );
+    }
+    println!("modulations: {} (estimates)", result.modulations.len());
+    for note in result.report_notes() {
+        println!("note: {note}");
+    }
+    ExitCode::SUCCESS
+}
+
 /// CLI entry point.
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("audio-check") => audio_check(),
         Some("verify-separation") => verify_separation(&args[1..]),
+        Some("analyze") => analyze_cmd(&args[1..]),
         _ => {
             print_usage();
             ExitCode::SUCCESS

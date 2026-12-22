@@ -22,6 +22,7 @@ repository = "https://github.com/charliedunne/eris"
 eris-core = { path = "crates/eris-core" }
 eris-models = { path = "crates/eris-models" }
 eris-audio = { path = "crates/eris-audio" }
+eris-analysis = { path = "crates/eris-analysis" }
 eris-separation = { path = "crates/eris-separation" }
 eris-export = { path = "crates/eris-export" }
 # Inter-crate dependencies are added as crates start consuming each

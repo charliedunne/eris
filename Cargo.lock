@@ -334,6 +334,7 @@ name = "eris-analysis"
 version = "0.1.0"
 dependencies = [
  "eris-core",
+ "serde",
 ]
 
 [[package]]
@@ -349,11 +350,13 @@ dependencies = [
 name = "eris-cli"
 version = "0.1.0"
 dependencies = [
+ "eris-analysis",
  "eris-audio",
  "eris-core",
  "eris-export",
  "eris-models",
  "eris-separation",
+ "serde_json",
 ]
 
 [[package]]
