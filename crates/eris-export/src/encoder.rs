@@ -205,8 +205,7 @@ pub(crate) fn write_locked(target: &Path, bytes: &[u8]) -> Result<(), ErisError>
         // Unix reports lock contention as WouldBlock (EAGAIN);
         // Windows reports it as ERROR_LOCK_VIOLATION (33). Both are
         // the "file locked by another application" class.
-        let locked = e.kind() == std::io::ErrorKind::WouldBlock
-            || e.raw_os_error() == Some(33);
+        let locked = e.kind() == std::io::ErrorKind::WouldBlock || e.raw_os_error() == Some(33);
         if locked {
             ErisError::FileLocked {
                 path: target.display().to_string(),
