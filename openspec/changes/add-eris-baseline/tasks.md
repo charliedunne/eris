@@ -47,13 +47,13 @@ then the suite is run. Every task states its verification.
 
 ## 6. Stem separation pipeline
 
-- [ ] 6.1 Write fidelity and complement tests from `specs/stem-separation/spec.md` scenarios (selection matrix: vocals-only, drums-only, several, all; residual-only-when-real; no artificial silence; parent+child de-duplication; fidelity metric); verify tests fail before implementation
-- [ ] 6.2 Implement the staged pipeline DAG with dependency resolution (internal stages run automatically); verify resolution tests pass for sub-stem-requiring selections
-- [ ] 6.3 Implement complement computation and `Other` export rules; verify complement tests pass for every selection scenario
-- [ ] 6.4 Implement the reconstruction-fidelity metric and wire it into the run report; verify the metric stays within the agreed tolerance on the reference test track
-- [ ] 6.5 Implement progress reporting (percentage + ETA), safe cancellation, and job-state persistence; verify cancellation test: clean stop, no partial file presented as valid, retry works
-- [ ] 6.6 Implement run-report generation (outcome, disabled/limited categories, limitations, fidelity metric); verify report content test passes
-- [ ] 6.7 End-to-end separation verification via `eris-cli` on a reference track producing stems + `Other` + report; verify all stem-separation spec scenarios pass headless
+- [x] 6.1 Write fidelity and complement tests from `specs/stem-separation/spec.md` scenarios (selection matrix: vocals-only, drums-only, several, all; residual-only-when-real; no artificial silence; parent+child de-duplication; fidelity metric); verify tests fail before implementation
+- [x] 6.2 Implement the staged pipeline DAG with dependency resolution (internal stages run automatically); verify resolution tests pass for sub-stem-requiring selections
+- [x] 6.3 Implement complement computation and `Other` export rules; verify complement tests pass for every selection scenario
+- [x] 6.4 Implement the reconstruction-fidelity metric and wire it into the run report; verify the metric stays within the agreed tolerance on the reference test track
+- [x] 6.5 Implement progress reporting (percentage + ETA), safe cancellation, and job-state persistence; verify cancellation test: clean stop, no partial file presented as valid, retry works
+- [x] 6.6 Implement run-report generation (outcome, disabled/limited categories, limitations, fidelity metric); verify report content test passes
+- [x] 6.7 End-to-end separation verification via `eris-cli` on a reference track producing stems + `Other` + report; verify all stem-separation spec scenarios pass headless
 
 ## 7. Exports
 

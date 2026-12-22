@@ -351,6 +351,9 @@ version = "0.1.0"
 dependencies = [
  "eris-audio",
  "eris-core",
+ "eris-export",
+ "eris-models",
+ "eris-separation",
 ]
 
 [[package]]
@@ -388,6 +391,16 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "eris-separation"
+version = "0.1.0"
+dependencies = [
+ "eris-core",
+ "eris-models",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

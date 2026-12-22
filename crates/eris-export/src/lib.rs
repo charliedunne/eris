@@ -1,4 +1,9 @@
-//! PLACEHOLDER crate description (filled in by its implementation tasks).
+//! Export capabilities for eris (audio, MIDI, MusicXML, mix bounce).
+//!
+//! Currently provides the baseline WAV writer used by verification
+//! runs; the full export pipeline lands with its own tasks.
+
+pub mod wav;
 
 /// Returns the application name, resolved through the single
 /// project-name constant defined in `eris-core`.

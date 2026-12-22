@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 
 /// A stem category that a separation model may produce.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum StemCategory {
     /// Vocals (general).
@@ -42,10 +42,17 @@ pub enum StemCategory {
     Piano,
     /// Other instruments separable by real, verifiable models.
     OtherInstrument,
+    /// The complement stem ("everything not selected"). Pipeline-
+    /// generated, never declared by a model (hence not in `ALL`).
+    Other,
 }
 
 impl StemCategory {
-    /// All categories in display order.
+    /// All model-declared categories in display order.
+    ///
+    /// `Other` (the pipeline-generated complement) is intentionally
+    /// excluded: it is never declared by a model and is managed by the
+    /// separation pipeline.
     pub const ALL: &'static [StemCategory] = &[
         StemCategory::Vocals,
         StemCategory::LeadVocal,
@@ -85,6 +92,7 @@ impl StemCategory {
             StemCategory::ElectricGuitar => "electric_guitar",
             StemCategory::Piano => "piano",
             StemCategory::OtherInstrument => "other_instrument",
+            StemCategory::Other => "other",
         }
     }
 }

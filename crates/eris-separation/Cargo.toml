@@ -1,0 +1,13 @@
+[package]
+name = "eris-separation"
+description = "Stem separation pipeline: stages, complement logic, fidelity, progress, reports"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eris-core.workspace = true
+eris-models.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
