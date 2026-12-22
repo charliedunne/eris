@@ -1,0 +1,26 @@
+[workspace]
+members = [
+    "crates/eris-core",
+    "crates/eris-models",
+    "crates/eris-inference",
+    "crates/eris-audio",
+    "crates/eris-analysis",
+    "crates/eris-export",
+    "crates/eris-ui",
+    "crates/eris-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/charliedunne/eris"
+
+[workspace.dependencies]
+eris-core = { path = "crates/eris-core" }
+eris-models = { path = "crates/eris-models" }
+eris-inference = { path = "crates/eris-inference" }
+eris-audio = { path = "crates/eris-audio" }
+eris-analysis = { path = "crates/eris-analysis" }
+eris-export = { path = "crates/eris-export" }
+eris-ui = { path = "crates/eris-ui" }

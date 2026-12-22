@@ -6,10 +6,10 @@ then the suite is run. Every task states its verification.
 
 ## 1. Project scaffolding
 
-- [ ] 1.1 Create the cargo workspace with crate skeletons (`eris-core`, `eris-models`, `eris-inference`, `eris-audio`, `eris-analysis`, `eris-export`, `eris-ui`, `eris-cli`); verify `cargo check --workspace` passes
-- [ ] 1.2 Define the project name as a single constant (`PROJECT_NAME`) in `eris-core`, referenced by all crates; verify a unit test resolves the app name from every crate through the constant
-- [ ] 1.3 Add the GPL-3.0 LICENSE file and a README with build-instructions stub; verify LICENSE exists at repo root and README build section is present
-- [ ] 1.4 Configure rustfmt + clippy and run them in CI config; verify `cargo clippy --workspace` passes on the skeleton
+- [x] 1.1 Create the cargo workspace with crate skeletons (`eris-core`, `eris-models`, `eris-inference`, `eris-audio`, `eris-analysis`, `eris-export`, `eris-ui`, `eris-cli`); verify `cargo check --workspace` passes
+- [x] 1.2 Define the project name as a single constant (`PROJECT_NAME`) in `eris-core`, referenced by all crates; verify a unit test resolves the app name from every crate through the constant
+- [x] 1.3 Add the GPL-3.0 LICENSE file and a README with build-instructions stub; verify LICENSE exists at repo root and README build section is present
+- [x] 1.4 Configure rustfmt + clippy and run them in CI config; verify `cargo clippy --workspace` passes on the skeleton
 
 ## 2. Core: workspace, errors, config
 

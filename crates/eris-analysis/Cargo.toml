@@ -1,0 +1,10 @@
+[package]
+name = "eris-analysis"
+description = "Local DSP music analysis (beats, chords, key, structure, meter)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eris-core.workspace = true

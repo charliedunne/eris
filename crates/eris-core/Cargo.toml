@@ -1,0 +1,9 @@
+[package]
+name = "eris-core"
+description = "Core primitives for eris: project identity, workspace model, error taxonomy, configuration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

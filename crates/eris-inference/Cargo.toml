@@ -1,0 +1,10 @@
+[package]
+name = "eris-inference"
+description = "ONNX Runtime inference, model adapters, segmentation and compute backends"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eris-core.workspace = true

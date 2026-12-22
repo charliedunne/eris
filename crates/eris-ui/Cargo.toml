@@ -1,0 +1,10 @@
+[package]
+name = "eris-ui"
+description = "Slint-based native user interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eris-core.workspace = true

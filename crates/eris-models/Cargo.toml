@@ -1,0 +1,10 @@
+[package]
+name = "eris-models"
+description = "Model registry, explicit install, hash verification, provenance and license gating"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eris-core.workspace = true
