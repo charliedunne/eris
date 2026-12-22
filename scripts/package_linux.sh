@@ -85,7 +85,8 @@ fi
 APPIMAGETOOL="$(command -v appimagetool || true)"
 if [ -z "$APPIMAGETOOL" ]; then
     echo "== downloading appimagetool"
-    APPIMAGETOOL="$DIST/appimagetool"
+    mkdir -p "$REPO_ROOT/tools"
+    APPIMAGETOOL="$REPO_ROOT/tools/appimagetool"
     curl -fsSL -o "$APPIMAGETOOL" \
         "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" \
         || { echo "WARNING: appimagetool download failed; AppImage skipped" >&2; APPIMAGETOOL=""; }

@@ -76,7 +76,11 @@ jobs:
           Copy-Item target/release/eris.exe dist/eris.exe
           Compress-Archive -Path dist/eris.exe -DestinationPath dist/eris_portable.zip
           choco install nsis -y --no-progress
-          makensis scripts/package_windows.nsi
+          # Run makensis from scripts/ so the .nsi's relative paths
+          # (..\dist, ..\target) resolve correctly.
+          Push-Location scripts
+          makensis package_windows.nsi
+          Pop-Location
           python scripts/hash_artifacts.py --dist dist
 
       - name: Upload artifacts

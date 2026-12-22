@@ -5,6 +5,8 @@ target/
 # Release artifacts (built by scripts/package_linux.sh; hashed +
 # signing-tracked locally, uploaded via CI — never committed)
 dist/
+# Downloaded build tools (appimagetool etc.)
+tools/
 
 # Local workspace data (eris writes its workspace state inside user-selected
 # folders; never commit local workspace data)
