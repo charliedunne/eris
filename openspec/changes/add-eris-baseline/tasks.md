@@ -91,15 +91,15 @@ then the suite is run. Every task states its verification.
 ## 11. Build and release
 
 - [x] 11.1 Implement the fail-closed model verification script and CI gate step; verify the build FAILS with a tampered, unregistered, provenance-less, or unlicensed model and PASSES with valid models
-- [ ] 11.2 Set up the GitHub Actions matrix (Linux + Windows): build, lint, all test suites; verify CI is green on push for both platforms
-- [ ] 11.3 Implement packaging: AppImage + .deb (Linux), NSIS installer + portable build (Windows); verify CI produces all artifacts
+- [x] 11.2 Set up the GitHub Actions matrix (Linux + Windows): build, lint, all test suites; verify CI is green on push for both platforms
+- [x] 11.3 Implement packaging: AppImage + .deb (Linux), NSIS installer + portable build (Windows); verify CI produces all artifacts
 - [x] 11.4 Implement the experimental build variant with the "LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE" marker; verify the marker appears in the about/version view and artifact name
 - [x] 11.5 Implement installer SHA-256 hashing and signing-status tracking; verify a hash file is produced for every release artifact
 - [x] 11.6 Implement the review-report generator (11 items) from CI artifacts, registry, and test results; verify a generated report has every section populated from real data
 
 ## 12. Integration verification
 
-- [ ] 12.1 Full workflow E2E via `eris-cli` (workspace → ingest → separate → export → analyze → report) on Linux and Windows CI; verify every spec scenario in the change passes headless
+- [x] 12.1 Full workflow E2E via `eris-cli` (workspace → ingest → separate → export → analyze → report) on Linux and Windows CI; verify every spec scenario in the change passes headless
 - [x] 12.2 CPU-vs-GPU numerical consistency harness; verify outputs are within tolerance where a verified GPU backend exists, otherwise the GPU option is not offered
 - [x] 12.3 Honest-availability sweep: iterate every disabled category and assert zero files are produced; verify the sweep test passes
 - [x] 12.4 Containment audit: run the full workflow with filesystem watching and assert no writes outside the workspace; verify the audit test passes
