@@ -9,8 +9,37 @@ using local AI models — private, offline, and built to run on modest PCs.
 
 ## Status
 
-Planning phase complete — see [`openspec/changes/add-eris-baseline/`](openspec/changes/add-eris-baseline/)
-for the proposal, capability specs, design decisions, and task list.
+Baseline implementation in progress — 61/64 tasks of
+[`openspec/changes/add-eris-baseline/`](openspec/changes/add-eris-baseline/)
+complete and verified (proposal, capability specs, design decisions,
+and task list live there).
+
+What works today (all local, all verified):
+
+- **Workspace containment**: everything eris writes (stems, reports,
+  logs, settings, models, caches) stays inside the user-selected
+  workspace (`.eris/` subdirs); audited by a containment test.
+- **Stem separation pipeline**: staged DAG with dependency resolution,
+  complement ("Other") logic, reconstruction-fidelity metric,
+  cancellation, job-state persistence, and honest run reports. Real
+  ONNX model stages plug into the same interface; the baseline ships
+  deterministic verification stages (labeled as such) plus the
+  fail-closed model registry/license gating.
+- **Music analysis** (pure-Rust DSP): beats/tempo, meter, key,
+  chords, structure, modulations — every attribute honestly labeled
+  as an estimate with recorded limitations.
+- **Exports**: WAV (native), MP3/OGG (explicitly-probed external
+  encoder), MIDI (gated on verified transcription models), MusicXML
+  scores, configured-mix bounce.
+- **Player/mixer engine**: synchronized multi-stem playback with live
+  per-stem volume/mute (cpal).
+- **UI** (Slint): the full workflow — workspace selection, ingestion,
+  track selection (disabled categories explained), progress/cancel,
+  player/mixer with per-track menus, editable color palette
+  (persisted in the workspace), and distinct error surfaces for all
+  ten error classes. Design system: [`docs/design-system.md`](docs/design-system.md).
+- **Observability**: rotating privacy-scrubbed logs inside the
+  workspace, startup recovery of stale jobs, per-run reports.
 
 ## Building from source
 
@@ -24,11 +53,23 @@ for the proposal, capability specs, design decisions, and task list.
 cargo build --workspace
 ```
 
+### Run the desktop app
+
+```sh
+cargo run -p eris-ui --bin eris-gui
+```
+
 ### Run the headless CLI
 
 ```sh
-cargo run -p eris-cli
+cargo run -p eris-cli -- audio-check
+cargo run -p eris-cli -- verify-separation --workspace <dir> --input <audio>
+cargo run -p eris-cli -- analyze --workspace <dir> --input <audio>
 ```
+
+`verify-separation` runs the deterministic verification pipeline
+(honestly labeled in the report); `analyze` runs the baseline DSP
+musical analysis and writes a report inside the workspace.
 
 ### Run tests
 
@@ -55,8 +96,10 @@ cargo fmt --all -- --check
 cargo clippy --workspace -- -D warnings
 ```
 
-Packaging instructions (AppImage/.deb for Linux, NSIS/portable for
-Windows) will be completed by the build-release tasks.
+Packaging (AppImage/.deb for Linux via `scripts/package_linux.sh`,
+NSIS installer + portable build for Windows via
+`scripts/package_windows.nsi`) is wired into CI; release artifacts are
+SHA-256 hashed and signing-status tracked (`scripts/hash_artifacts.py`).
 
 ## Continuous integration
 
