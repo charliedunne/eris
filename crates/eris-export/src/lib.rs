@@ -1,8 +1,11 @@
-//! Export capabilities for eris (audio, MIDI, MusicXML, mix bounce).
-//!
-//! Currently provides the baseline WAV writer used by verification
-//! runs; the full export pipeline lands with its own tasks.
+//! Export capabilities for eris: audio (WAV native, MP3/OGG via
+//! explicitly-probed external encoder), MIDI (SMF), MusicXML scores,
+//! and configured-mix bounce.
 
+pub mod bounce;
+pub mod encoder;
+pub mod midi;
+pub mod musicxml;
 pub mod wav;
 
 /// Returns the application name, resolved through the single

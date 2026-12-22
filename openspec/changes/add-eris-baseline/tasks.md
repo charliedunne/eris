@@ -57,11 +57,11 @@ then the suite is run. Every task states its verification.
 
 ## 7. Exports
 
-- [ ] 7.1 Write tests for audio export formats, MIDI export, mix bounce, and file-locked handling; verify tests fail before implementation
-- [ ] 7.2 Implement WAV/MP3/OGG stem export; verify round-trip tests (re-decode exported file and compare against source stem within tolerance)
-- [ ] 7.3 Implement MIDI export via the transcription adapters, gated on a validated model being installed; verify MIDI content test passes and the unavailable-model path produces no file
-- [ ] 7.4 Implement configured-mix bounce honoring current volume/mute; verify the bounce test confirms muted stems are inaudible and gains are applied
-- [ ] 7.5 Implement MusicXML score export (melody and/or harmony) with low-confidence limitation notes; verify MusicXML parses as valid and the limitation-note test passes
+- [x] 7.1 Write tests for audio export formats, MIDI export, mix bounce, and file-locked handling; verify tests fail before implementation
+- [x] 7.2 Implement WAV/MP3/OGG stem export; verify round-trip tests (re-decode exported file and compare against source stem within tolerance)
+- [x] 7.3 Implement MIDI export via the transcription adapters, gated on a validated model being installed; verify MIDI content test passes and the unavailable-model path produces no file
+- [x] 7.4 Implement configured-mix bounce honoring current volume/mute; verify the bounce test confirms muted stems are inaudible and gains are applied
+- [x] 7.5 Implement MusicXML score export (melody and/or harmony) with low-confidence limitation notes; verify MusicXML parses as valid and the limitation-note test passes
 
 ## 8. Music analysis (DSP baseline)
 

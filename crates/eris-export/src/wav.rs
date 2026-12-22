@@ -44,11 +44,11 @@ pub fn wav_bytes_16bit(
     out.extend_from_slice(b"fmt ");
     out.extend_from_slice(&16u32.to_le_bytes()); // chunk size
     out.extend_from_slice(&1u16.to_le_bytes()); // format: PCM
-    out.extend_from_slice(&ch.to_le_bytes());
+    out.extend_from_slice(&channels.to_le_bytes()); // u16!
     out.extend_from_slice(&sample_rate.to_le_bytes());
     let byte_rate = sample_rate * u32::from(channels) * 2;
     out.extend_from_slice(&byte_rate.to_le_bytes());
-    let block_align = channels * 2;
+    let block_align = channels.saturating_mul(2); // u16
     out.extend_from_slice(&block_align.to_le_bytes());
     out.extend_from_slice(&16u16.to_le_bytes()); // bits per sample
     // data chunk.

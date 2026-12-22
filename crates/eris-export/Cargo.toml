@@ -8,3 +8,11 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+# Stem mixer for the configured-mix bounce.
+eris-audio.workspace = true
+# Cross-platform file locking (file-locked error detection on export).
+fs2 = "0.4"
+
+[dev-dependencies]
+# XML well-formedness validation for MusicXML tests.
+roxmltree = "0.20"
