@@ -80,6 +80,9 @@ jobs:
           Copy-Item target/release/eris.exe dist/eris.exe
           Compress-Archive -Path dist/eris.exe -DestinationPath dist/eris_portable.zip
           choco install nsis -y --no-progress
+          # Chocolatey's PATH update does not apply to the current
+          # session; refresh it so makensis is found.
+          $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
           # Run makensis from scripts/ so the .nsi's relative paths
           # (..\dist, ..\target) resolve correctly.
           Push-Location scripts
