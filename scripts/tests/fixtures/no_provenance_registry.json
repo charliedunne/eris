@@ -1,0 +1,13 @@
+[
+  {
+    "id": "nameless",
+    "name": "",
+    "origin": "",
+    "version": "1.0.0",
+    "code_license": "MIT",
+    "weights_license": "MIT",
+    "author": "",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "filename": "nameless.onnx"
+  }
+]

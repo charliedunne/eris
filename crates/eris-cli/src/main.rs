@@ -19,6 +19,8 @@ fn print_usage() {
         eris_core::app_name(),
         env!("CARGO_PKG_VERSION")
     );
+    #[cfg(feature = "experimental-build")]
+    println!("*** LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE ***");
     println!("commands:");
     println!(
         "  audio-check                                   Check the default audio output device"

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "mystery-model",
+    "name": "Mystery Model",
+    "origin": "https://example.com/mystery",
+    "version": "1.0.0",
+    "code_license": "MIT",
+    "weights_license": "",
+    "author": "unknown",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "filename": "mystery.onnx"
+  }
+]

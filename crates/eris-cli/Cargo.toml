@@ -18,3 +18,9 @@ serde_json = "1"
 [[bin]]
 name = "eris"
 path = "src/main.rs"
+
+[features]
+default = []
+# Experimental build variant: marks version/about output and artifact
+# names with "LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE" (task 11.4).
+experimental-build = []

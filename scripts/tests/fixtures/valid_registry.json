@@ -1,0 +1,13 @@
+[
+  {
+    "id": "kimberleyjsn-mel-band-roformer",
+    "name": "KimberleyJSN Mel-Band RoFormer",
+    "origin": "https://github.com/KimberleyJSN/Mel-Band-RoFormer",
+    "version": "1.0.0",
+    "code_license": "MIT",
+    "weights_license": "MIT",
+    "author": "KimberleyJSN",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "filename": "kimberleyjsn.onnx"
+  }
+]

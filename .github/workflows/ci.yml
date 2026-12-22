@@ -30,6 +30,12 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace -- -D warnings
 
+      - name: Model verification gate (fail-closed)
+        run: python3 scripts/verify_models.py --registry models/declared.json
+
+      - name: Model gate self-tests
+        run: bash scripts/tests/test_verify_models.sh
+
       - name: GPU feature compile check (CUDA, Linux)
         if: matrix.os == 'ubuntu-latest'
         run: cargo check -p eris-inference --features cuda
@@ -43,3 +49,33 @@ jobs:
 
       - name: Test
         run: cargo test --workspace
+
+      - name: Experimental build marker check
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          cargo build --release -p eris-cli --features experimental-build
+          ./target/release/eris 2>&1 | grep -q "LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE" \
+            && echo "experimental marker present"
+
+      - name: Package (Linux: .deb + AppImage)
+        if: matrix.os == 'ubuntu-latest'
+        run: bash scripts/package_linux.sh
+
+      - name: Package (Windows: NSIS + portable)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          cargo build --release -p eris-cli
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/eris.exe dist/eris.exe
+          Compress-Archive -Path dist/eris.exe -DestinationPath dist/eris_portable.zip
+          choco install nsis -y --no-progress
+          makensis scripts/package_windows.nsi
+          python3 scripts/hash_artifacts.py --dist dist
+
+      - name: Upload artifacts
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eris-linux
+          path: dist/
