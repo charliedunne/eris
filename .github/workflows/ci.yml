@@ -30,6 +30,14 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace -- -D warnings
 
+      - name: GPU feature compile check (CUDA, Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo check -p eris-inference --features cuda
+
+      - name: GPU feature compile check (DirectML, Windows)
+        if: matrix.os == 'windows-latest'
+        run: cargo check -p eris-inference --features directml
+
       - name: Build
         run: cargo build --workspace
 

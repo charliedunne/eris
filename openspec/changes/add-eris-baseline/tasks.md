@@ -35,15 +35,15 @@ then the suite is run. Every task states its verification.
 - [x] 4.3 Implement the model adapter interface (declared capabilities) and adapters for the baseline models (SCNet int8, KimberleyJSN MBR vocals, Basic Pitch, Kong piano); verify adapter conformance tests pass and each model's license/caveats are recorded in the registry
 - [x] 4.4 Implement segmentation with context windows and crossfade reassembly; verify continuity test shows no boundary artifacts versus the reference implementation on a long test track
 - [x] 4.5 Implement memory pre-check estimation; verify the insufficient-memory path produces the distinct error class and offers segmentation
-- [ ] 4.6 Implement optional GPU providers (CUDA/DirectML) behind feature flags and the verified-backend matrix; verify the CPU-only build runs without GPU features and GPU feature compilation succeeds in CI
+- [x] 4.6 Implement optional GPU providers (CUDA/DirectML) behind feature flags and the verified-backend matrix; verify the CPU-only build runs without GPU features and GPU feature compilation succeeds in CI
 
 ## 5. Audio engine
 
-- [ ] 5.1 Write tests for decoding (mp3/wav/ogg), mixer gain/mute, and stem synchronization; verify tests fail before implementation
-- [ ] 5.2 Implement audio decoding to a workspace working copy plus in-memory stems; verify per-format decode tests pass and an unsupported format yields the incompatible-format error class
-- [ ] 5.3 Implement the stem mixer (per-track linear gain + mute in the audio callback); verify mixer unit tests (gain linearity, muted stem silence, synchronized mixing)
-- [ ] 5.4 Implement cpal playback with transport controls (play/pause/stop/seek); verify playback integration test runs headless via `eris-cli` on a null audio device
-- [ ] 5.5 Implement the audio-device-unavailable error path; verify the error-class test passes
+- [x] 5.1 Write tests for decoding (mp3/wav/ogg), mixer gain/mute, and stem synchronization; verify tests fail before implementation
+- [x] 5.2 Implement audio decoding to a workspace working copy plus in-memory stems; verify per-format decode tests pass and an unsupported format yields the incompatible-format error class
+- [x] 5.3 Implement the stem mixer (per-track linear gain + mute in the audio callback); verify mixer unit tests (gain linearity, muted stem silence, synchronized mixing)
+- [x] 5.4 Implement cpal playback with transport controls (play/pause/stop/seek); verify playback integration test runs headless via `eris-cli` on a null audio device
+- [x] 5.5 Implement the audio-device-unavailable error path; verify the error-class test passes
 
 ## 6. Stem separation pipeline
 

@@ -8,3 +8,10 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+# Pure-Rust audio decoding (wav/mp3/ogg/flac...). MPL-2.0; compatible
+# with eris' GPL-3.0 license (FSF: MPL-2.0 code may be distributed as
+# part of a GPL-3.0 work).
+symphonia = { version = "0.5", features = ["wav", "mp3", "vorbis", "flac", "aac"] }
+# Cross-platform audio I/O (ALSA/PulseAudio/PipeWire/JACK on Linux,
+# WASAPI on Windows). Apache-2.0/MIT compatible with GPL-3.0.
+cpal = "0.15"

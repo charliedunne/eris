@@ -20,5 +20,6 @@ repository = "https://github.com/charliedunne/eris"
 [workspace.dependencies]
 eris-core = { path = "crates/eris-core" }
 eris-models = { path = "crates/eris-models" }
+eris-audio = { path = "crates/eris-audio" }
 # Inter-crate dependencies are added as crates start consuming each
 # other (inference -> models, ui -> all, cli -> all).

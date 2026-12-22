@@ -8,6 +8,7 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+eris-audio.workspace = true
 
 [[bin]]
 name = "eris"
