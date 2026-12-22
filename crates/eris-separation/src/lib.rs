@@ -6,5 +6,6 @@ pub mod complement;
 pub mod fidelity;
 pub mod job;
 pub mod pipeline;
+pub mod recovery;
 pub mod report;
 pub mod stage;

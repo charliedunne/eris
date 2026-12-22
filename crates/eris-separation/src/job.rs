@@ -23,6 +23,9 @@ pub enum JobStatus {
     Cancelled,
     /// Failed.
     Failed,
+    /// Interrupted by a crash or process kill (set by startup
+    /// recovery; the job can be retried cleanly).
+    Interrupted,
 }
 
 /// Persisted state of one separation job.

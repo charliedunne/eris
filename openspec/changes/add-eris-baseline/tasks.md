@@ -83,10 +83,10 @@ then the suite is run. Every task states its verification.
 
 ## 10. Observability
 
-- [ ] 10.1 Write tests for log rotation, privacy scrubbing, crash recovery, and job-state inspection; verify tests fail before implementation
-- [ ] 10.2 Implement the rotating log appender at `<workspace>/.eris/logs`; verify rotation test passes
-- [ ] 10.3 Implement the log privacy filter (no audio content, credentials, or full private paths); verify scrubbing tests pass
-- [ ] 10.4 Implement startup recovery (stale-state cleanup) and clean job retry; verify the crash-recovery integration test passes
+- [x] 10.1 Write tests for log rotation, privacy scrubbing, crash recovery, and job-state inspection; verify tests fail before implementation
+- [x] 10.2 Implement the rotating log appender at `<workspace>/.eris/logs`; verify rotation test passes
+- [x] 10.3 Implement the log privacy filter (no audio content, credentials, or full private paths); verify scrubbing tests pass
+- [x] 10.4 Implement startup recovery (stale-state cleanup) and clean job retry; verify the crash-recovery integration test passes
 
 ## 11. Build and release
 

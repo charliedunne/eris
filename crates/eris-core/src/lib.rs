@@ -5,6 +5,7 @@
 //! taxonomy, and per-workspace settings.
 
 pub mod error;
+pub mod logging;
 pub mod settings;
 pub mod workspace;
 

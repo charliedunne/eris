@@ -90,10 +90,24 @@ fn verify_separation(args: &[String]) -> ExitCode {
         }
     };
 
+    // 1b. Rotating logs + startup recovery (observability spec).
+    let mut logger = eris_core::logging::RotatingLogger::open(&ws);
+    if let Ok(recovered) = eris_separation::recovery::recover_stale_jobs(&ws) {
+        for run_id in &recovered {
+            let _ = logger.log(
+                "warn",
+                "recovery",
+                &format!("stale job recovered: {run_id}"),
+            );
+        }
+    }
+    let _ = logger.log("info", "run", "separation run started");
+
     // 2. Decode the input into a working mix.
     let decoded = match eris_audio::decoder::decode_file(Path::new(&input)) {
         Ok(d) => d,
         Err(err) => {
+            let _ = logger.log("error", err.class(), &err.user_message());
             eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
             return ExitCode::FAILURE;
         }
@@ -203,6 +217,11 @@ fn verify_separation(args: &[String]) -> ExitCode {
     let _ = job.save(&ws);
 
     // 8. Summary.
+    let _ = logger.log(
+        "info",
+        "run",
+        &format!("separation run completed: {}", result.report.run_id),
+    );
     println!(
         "done: run {} | fidelity {:.2e} | stems: {} | other: {}",
         result.report.run_id,
@@ -253,10 +272,24 @@ fn analyze_cmd(args: &[String]) -> ExitCode {
         }
     };
 
+    // 1b. Rotating logs + startup recovery (observability spec).
+    let mut logger = eris_core::logging::RotatingLogger::open(&ws);
+    if let Ok(recovered) = eris_separation::recovery::recover_stale_jobs(&ws) {
+        for run_id in &recovered {
+            let _ = logger.log(
+                "warn",
+                "recovery",
+                &format!("stale job recovered: {run_id}"),
+            );
+        }
+    }
+    let _ = logger.log("info", "analysis", "analysis started");
+
     // 2. Decode the input.
     let decoded = match eris_audio::decoder::decode_file(Path::new(&input)) {
         Ok(d) => d,
         Err(err) => {
+            let _ = logger.log("error", err.class(), &err.user_message());
             eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
             return ExitCode::FAILURE;
         }
@@ -274,6 +307,7 @@ fn analyze_cmd(args: &[String]) -> ExitCode {
     let result = match eris_analysis::analyze(&mono, decoded.sample_rate) {
         Ok(r) => r,
         Err(err) => {
+            let _ = logger.log("error", err.class(), &err.user_message());
             eprintln!("ERROR [{}]: {}", err.class(), err.user_message());
             return ExitCode::FAILURE;
         }
@@ -345,6 +379,7 @@ fn analyze_cmd(args: &[String]) -> ExitCode {
     for note in result.report_notes() {
         println!("note: {note}");
     }
+    let _ = logger.log("info", "analysis", "analysis completed");
     ExitCode::SUCCESS
 }
 
