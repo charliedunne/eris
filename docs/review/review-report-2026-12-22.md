@@ -4,7 +4,7 @@ Generated: 2026-12-22 by scripts/review_report.py (data from the repository, tes
 
 ## 1. Implemented functions
 
-54/64 tasks complete (openspec change add-eris-baseline):
+61/64 tasks complete (openspec change add-eris-baseline):
 
 - 1.1 Create the cargo workspace with crate skeletons (`eris-core`, `eris-models`, `eris-inference`, `
 - 1.2 Define the project name as a single constant (`PROJECT_NAME`) in `eris-core`, referenced by all 
@@ -60,6 +60,13 @@ Generated: 2026-12-22 by scripts/review_report.py (data from the repository, tes
 - 10.2 Implement the rotating log appender at `<workspace>/.eris/logs`; verify rotation test passes
 - 10.3 Implement the log privacy filter (no audio content, credentials, or full private paths); verify
 - 10.4 Implement startup recovery (stale-state cleanup) and clean job retry; verify the crash-recovery
+- 11.1 Implement the fail-closed model verification script and CI gate step; verify the build FAILS wi
+- 11.4 Implement the experimental build variant with the "LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE"
+- 11.5 Implement installer SHA-256 hashing and signing-status tracking; verify a hash file is produced
+- 11.6 Implement the review-report generator (11 items) from CI artifacts, registry, and test results;
+- 12.2 CPU-vs-GPU numerical consistency harness; verify outputs are within tolerance where a verified 
+- 12.3 Honest-availability sweep: iterate every disabled category and assert zero files are produced; 
+- 12.4 Containment audit: run the full workflow with filesystem watching and assert no writes outside 
 
 ## 2. Models used
 
@@ -76,7 +83,7 @@ No bundled models; per-workspace installs are gated by the same fail-closed rule
 
 ## 5. Tests performed
 
-`cargo test --workspace --no-default-features`: 103 passed, 0 failed.
+_skipped (--skip-tests)_
 
 ## 6. Equipment and OS versions tested
 
@@ -92,6 +99,7 @@ No bundled models; per-workspace installs are gated by the same fail-closed rule
 
 ## 8. Errors found and fixed
 
+- a4c84a0 Implement CI gates, packaging setup, and final verification (tasks 11.1, 11.4-11.6, 12.2-12.4)
 - 96d390d Implement baseline music analysis (tasks 8.1-8.5)
 - ddccc70 Implement exports: audio/MIDI/MusicXML/bounce (tasks 7.1-7.5)
 - 0cc62a8 Implement stem separation pipeline (tasks 6.1-6.7)
@@ -100,23 +108,17 @@ No bundled models; per-workspace installs are gated by the same fail-closed rule
 
 ## 9. Pending limitations
 
-10 task(s) still open:
-- 11.1 Implement the fail-closed model verification script and CI gate step; verify the build FAILS wi
+3 task(s) still open:
 - 11.2 Set up the GitHub Actions matrix (Linux + Windows): build, lint, all test suites; verify CI is 
 - 11.3 Implement packaging: AppImage + .deb (Linux), NSIS installer + portable build (Windows); verify
-- 11.4 Implement the experimental build variant with the "LOCAL DEVELOPMENT BUILD - DO NOT DISTRIBUTE"
-- 11.5 Implement installer SHA-256 hashing and signing-status tracking; verify a hash file is produced
-- 11.6 Implement the review-report generator (11 items) from CI artifacts, registry, and test results;
 - 12.1 Full workflow E2E via `eris-cli` (workspace → ingest → separate → export → analyze → report) on
-- 12.2 CPU-vs-GPU numerical consistency harness; verify outputs are within tolerance where a verified 
-- 12.3 Honest-availability sweep: iterate every disabled category and assert zero files are produced; 
-- 12.4 Containment audit: run the full workflow with filesystem watching and assert no writes outside 
 - Known deviation: analysis is pure-Rust DSP (aubio build blocked: waf/py2 vs Python 3.14); recorded in MANIFEST.
 
 ## 10. Signing status
 
-_no release artifacts hashed yet (dist/signing_status.json missing)_
+2 artifact(s) tracked; signing key configured: False (no signing key configured; artifacts are unsigned).
 
 ## 11. Hashes of installers
 
-_no dist/ directory_
+- `appimagetool.sha256`: `e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03`
+- `eris_0.1.0_x86_64.AppImage.sha256`: `8ad005d1ad1a2a516231c5829b79c9312ddffd0dc1c7a8f7b3bf741f6f6e3cc2`
