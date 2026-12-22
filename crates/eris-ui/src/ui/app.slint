@@ -1,0 +1,452 @@
+// eris app UI — binds to the headless state machine (state.rs).
+// Design system: docs/design-system.md. NO hard-coded colors: every
+// color comes from the workspace palette (set from Rust); the
+// conformance test palette_tokens_are_the_only_colors enforces this.
+
+import { Button, LineEdit, ProgressIndicator, Slider, CheckBox, ListView, VerticalBox, HorizontalBox, ComboBox } from "std-widgets.slint";
+
+export struct CategoryItem {
+    name: string,
+    enabled: bool,
+    explanation: string,
+    selected: bool,
+}
+
+export struct StemItem {
+    name: string,
+    path: string,
+    muted: bool,
+    gain: float,
+    midi-available: bool,
+    midi-explanation: string,
+}
+
+export struct PaletteTokenRow {
+    token: string,
+    value: string,
+    color: color,
+}
+
+// Screen indices (must match state::Screen order):
+// 0 workspace-select, 1 ingest, 2 track-select, 3 running, 4 player, 5 settings.
+
+export component App inherits Window {
+    title: "eris";
+    preferred-width: 960px;
+    preferred-height: 680px;
+
+    // ---- State from Rust (palette tokens first) ----
+    in property <color> palette-background;
+    in property <color> palette-surface;
+    in property <color> palette-text;
+    in property <color> palette-text-muted;
+    in property <color> palette-accent;
+    in property <color> palette-accent-secondary;
+    in property <color> palette-success;
+    in property <color> palette-warning;
+    in property <color> palette-danger;
+
+    in property <int> current-screen;
+    in property <string> active-workspace;
+    property <string> workspace-path;
+    property <string> input-path;
+    in property <[CategoryItem]> categories;
+    in property <[StemItem]> stems;
+    in property <[PaletteTokenRow]> palette-rows;
+    in property <[string]> palette-token-names;
+    property <int> palette-token-index;
+    property <string> palette-edit-value;
+    in property <bool> can-start;
+    in property <bool> running;
+    in property <float> progress-percent;
+    in property <string> progress-note;
+    in property <string> progress-eta;
+    in property <bool> has-error;
+    in property <string> error-title;
+    in property <string> error-message;
+    in property <string> error-class;
+    in property <float> play-position;   // 0..1 within the track
+    in property <bool> playing;
+    in property <bool> has-mix-export;
+    property <int> export-format-index; // 0=WAV, 1=MP3, 2=OGG
+
+    // ---- Callbacks to Rust ----
+    callback workspace-opened(string);
+    callback input-imported(string);
+    callback category-toggled(int);
+    callback start-requested();
+    callback cancel-requested();
+    callback play-requested();
+    callback pause-requested();
+    callback stop-requested();
+    callback seek-requested(float);
+    callback position-refreshed();
+    callback stem-mute-toggled(int, bool);
+    callback stem-gain-changed(int, float);
+    callback options-toggled(int);
+    callback export-audio-requested(int, int);
+    callback export-midi-requested(int);
+    callback analysis-requested(int);
+    callback mix-export-requested();
+    callback settings-opened();
+    callback settings-closed();
+    callback palette-value-changed(int, string);
+    callback palette-reset-requested();
+    callback error-dismissed();
+
+    // Per-row options visibility (local UI state).
+    property <int> options-open: -1;
+
+    background: root.palette-background;
+    width: 960px;
+    height: 680px;
+
+    // Poll progress/position while a run or the player is active.
+    Timer {
+        interval: 250ms;
+        triggered => {
+            root.position-refreshed();
+        }
+    }
+
+    VerticalBox {
+        spacing: 16px;
+
+        // ---- Error surface (distinct per class; all screens) ----
+        if root.has-error : HorizontalBox {
+            spacing: 12px;
+            Rectangle {
+                background: root.palette-danger;
+                width: 6px;
+            }
+            VerticalBox {
+                spacing: 4px;
+                Text {
+                    text: root.error-title;
+                    color: root.palette-text;
+                    font-size: 16px;
+                    font-weight: 600;
+                }
+                Text {
+                    text: root.error-message;
+                    color: root.palette-text-muted;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: root.error-class;
+                    color: root.palette-text-muted;
+                    font-size: 12px;
+                }
+            }
+            Button {
+                text: "Dismiss";
+                clicked => { root.error-dismissed(); }
+            }
+        }
+
+        // ---- Screen 0: workspace selection ----
+        if root.current-screen == 0 : VerticalBox {
+            spacing: 12px;
+            Text {
+                text: "eris";
+                color: root.palette-accent-secondary;
+                font-size: 28px;
+                font-weight: 600;
+            }
+            Text {
+                text: "Open a workspace to begin. Everything eris writes stays inside it.";
+                color: root.palette-text-muted;
+                font-size: 16px;
+                wrap: word-wrap;
+            }
+            HorizontalBox {
+                spacing: 8px;
+                LineEdit {
+                    text <=> root.workspace-path;
+                    placeholder-text: "workspace folder path";
+                }
+                Button {
+                    text: "Open workspace";
+                    clicked => { root.workspace-opened(root.workspace-path); }
+                }
+            }
+        }
+
+        // ---- Screen 1: ingestion ----
+        if root.current-screen == 1 : VerticalBox {
+            spacing: 12px;
+            Text {
+                text: "Add the music to analyze and separate";
+                color: root.palette-text;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            Text {
+                text: "Workspace: " + root.active-workspace;
+                color: root.palette-text-muted;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            HorizontalBox {
+                spacing: 8px;
+                LineEdit {
+                    text <=> root.input-path;
+                    placeholder-text: "audio file path (wav/mp3/ogg/flac)";
+                }
+                Button {
+                    text: "Import";
+                    clicked => { root.input-imported(root.input-path); }
+                }
+            }
+        }
+
+        // ---- Screen 2: track selection ----
+        if root.current-screen == 2 : VerticalBox {
+            spacing: 12px;
+            Text {
+                text: "Choose the tracks to produce";
+                color: root.palette-text;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            ListView {
+                for item[idx] in root.categories : HorizontalBox {
+                    spacing: 12px;
+                    CheckBox {
+                        checked: item.selected;
+                        enabled: item.enabled;
+                        toggled => { root.category-toggled(idx); }
+                    }
+                    Text {
+                        text: item.name;
+                        color: item.enabled ? root.palette-text : root.palette-text-muted;
+                        font-size: 16px;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: item.enabled ? "" : item.explanation;
+                        color: root.palette-warning;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            HorizontalBox {
+                Button {
+                    text: "START";
+                    enabled: root.can-start;
+                    clicked => { root.start-requested(); }
+                }
+                Button {
+                    text: "Settings";
+                    clicked => { root.settings-opened(); }
+                }
+            }
+        }
+
+        // ---- Screen 3: running (progress + cancel) ----
+        if root.current-screen == 3 : VerticalBox {
+            spacing: 16px;
+            Text {
+                text: "Working — you can cancel at any moment";
+                color: root.palette-text;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            ProgressIndicator {
+                progress: root.progress-percent / 100.0;
+            }
+            HorizontalBox {
+                Text {
+                    text: Math.round(root.progress-percent) + "%";
+                    color: root.palette-accent-secondary;
+                    font-size: 14px;
+                }
+                Text {
+                    text: root.progress-eta;
+                    color: root.palette-text-muted;
+                    font-size: 14px;
+                }
+            }
+            Text {
+                text: root.progress-note;
+                color: root.palette-text-muted;
+                font-size: 14px;
+            }
+            Button {
+                text: "Cancel";
+                clicked => { root.cancel-requested(); }
+            }
+        }
+
+        // ---- Screen 4: player / mixer ----
+        if root.current-screen == 4 : VerticalBox {
+            spacing: 12px;
+            Text {
+                text: "Player & mixer";
+                color: root.palette-text;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            HorizontalBox {
+                spacing: 8px;
+                Button {
+                    text: root.playing ? "Pause" : "Play";
+                    clicked => {
+                        if root.playing { root.pause-requested(); } else { root.play-requested(); }
+                    }
+                }
+                Button {
+                    text: "Stop";
+                    clicked => { root.stop-requested(); }
+                }
+                Slider {
+                    minimum: 0;
+                    maximum: 1;
+                    value: root.play-position;
+                    changed => { root.seek-requested(self.value); }
+                }
+            }
+            ListView {
+                for item[idx] in root.stems : VerticalBox {
+                    spacing: 8px;
+                    HorizontalBox {
+                        spacing: 12px;
+                        Text {
+                            text: item.name;
+                            color: root.palette-text;
+                            font-size: 16px;
+                            width: 120px;
+                        }
+                        CheckBox {
+                            checked: item.muted;
+                            toggled => { root.stem-mute-toggled(idx, !item.muted); }
+                        }
+                        Slider {
+                            minimum: 0;
+                            maximum: 1;
+                            value: item.gain;
+                            changed => { root.stem-gain-changed(idx, self.value); }
+                        }
+                        Button {
+                            text: root.options-open == idx ? "Options ▴" : "Options ▾";
+                            clicked => { root.options-open = root.options-open == idx ? -1 : idx; }
+                        }
+                    }
+                    // Per-track options menu (unavailable entries disabled + explained).
+                    if root.options-open == idx : VerticalBox {
+                        spacing: 8px;
+                        HorizontalBox {
+                            spacing: 8px;
+                            ComboBox {
+                                model: ["WAV (lossless)", "MP3 (needs ffmpeg)", "OGG (needs ffmpeg)"];
+                                current-index <=> root.export-format-index;
+                            }
+                            Button {
+                                text: "Export to audio";
+                                clicked => { root.export-audio-requested(idx, root.export-format-index); }
+                            }
+                        }
+                        Button {
+                            text: "Export to MIDI";
+                            enabled: item.midi-available;
+                            clicked => { root.export-midi-requested(idx); }
+                        }
+                        if !item.midi-available : Text {
+                            text: item.midi-explanation;
+                            color: root.palette-warning;
+                            font-size: 12px;
+                            wrap: word-wrap;
+                        }
+                        Button {
+                            text: "Musical analysis";
+                            clicked => { root.analysis-requested(idx); }
+                        }
+                    }
+                }
+            }
+            HorizontalBox {
+                spacing: 8px;
+                Button {
+                    text: "Export configured mix";
+                    enabled: root.has-mix-export;
+                    clicked => { root.mix-export-requested(); }
+                }
+                Button {
+                    text: "Settings";
+                    clicked => { root.settings-opened(); }
+                }
+            }
+        }
+
+        // ---- Screen 5: settings (palette editor) ----
+        if root.current-screen == 5 : VerticalBox {
+            spacing: 12px;
+            Text {
+                text: "Settings — color palette";
+                color: root.palette-text;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            Text {
+                text: "Colors persist inside this workspace. Invalid values are rejected.";
+                color: root.palette-text-muted;
+                font-size: 14px;
+            }
+            ListView {
+                for row[idx] in root.palette-rows : HorizontalBox {
+                    spacing: 12px;
+                    Text {
+                        text: row.token;
+                        color: root.palette-text;
+                        font-size: 14px;
+                        width: 160px;
+                    }
+                    Text {
+                        text: row.value;
+                        color: root.palette-text-muted;
+                        font-size: 14px;
+                        width: 120px;
+                    }
+                    Rectangle {
+                        background: row.color;
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+            }
+            // Palette editor: pick a token, type a #rrggbb value, apply.
+            HorizontalBox {
+                spacing: 8px;
+                ComboBox {
+                    model: root.palette-token-names;
+                    current-index <=> root.palette-token-index;
+                }
+                LineEdit {
+                    text <=> root.palette-edit-value;
+                    placeholder-text: "#rrggbb";
+                    width: 120px;
+                }
+                Button {
+                    text: "Apply";
+                    clicked => {
+                        root.palette-value-changed(root.palette-token-index, root.palette-edit-value);
+                    }
+                }
+            }
+            HorizontalBox {
+                spacing: 8px;
+                Button {
+                    text: "Reset to defaults";
+                    clicked => { root.palette-reset-requested(); }
+                }
+                Button {
+                    text: "Back";
+                    clicked => { root.settings-closed(); }
+                }
+            }
+        }
+    }
+}

@@ -79,6 +79,11 @@ impl ColorPalette {
     pub fn is_empty(&self) -> bool {
         self.tokens.is_empty()
     }
+
+    /// Iterates all tokens in alphabetical order (for editors/UIs).
+    pub fn tokens(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.tokens.iter().map(|(k, v)| (k.as_str(), v.as_str()))
+    }
 }
 
 /// Returns true when the value is a valid `#rrggbb` hex color.

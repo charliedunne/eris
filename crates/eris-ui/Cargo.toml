@@ -8,3 +8,14 @@ repository.workspace = true
 
 [dependencies]
 eris-core.workspace = true
+eris-models.workspace = true
+eris-audio.workspace = true
+eris-separation.workspace = true
+eris-export.workspace = true
+eris-analysis.workspace = true
+slint = "1.19.1"
+cpal = "0.15"
+serde_json = "1"
+
+[build-dependencies]
+slint-build = "1.19.1"

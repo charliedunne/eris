@@ -73,13 +73,13 @@ then the suite is run. Every task states its verification.
 
 ## 9. User interface
 
-- [ ] 9.1 Write the design-system document (color tokens, typography, spacing, iconography) implementing the minimalist/elegant/personality direction; verify a sample screen conforms against a documented review checklist
-- [ ] 9.2 Implement workspace-selection and ingestion screens; verify the flow is drivable headless via Slint test harness or `eris-cli`
-- [ ] 9.3 Implement the track-selection screen with disabled + explained categories; verify disabled options are unselectable and produce no files
-- [ ] 9.4 Implement the START/progress screen (percentage bar, ETA, cancel control); verify progress UI test updates and cancel works mid-run
-- [ ] 9.5 Implement the player/mixer view with per-track dropdown (export audio, export MIDI, analysis) and the mix-export option; verify menu options render with unavailable entries disabled + explained
-- [ ] 9.6 Implement the editable color palette with persistence and reset; verify palette round-trip and immediate-apply tests pass
-- [ ] 9.7 Implement settings screen and distinct error-message surfaces for all 10 error classes; verify each class renders its distinct message
+- [x] 9.1 Write the design-system document (color tokens, typography, spacing, iconography) implementing the minimalist/elegant/personality direction; verify a sample screen conforms against a documented review checklist
+- [x] 9.2 Implement workspace-selection and ingestion screens; verify the flow is drivable headless via Slint test harness or `eris-cli`
+- [x] 9.3 Implement the track-selection screen with disabled + explained categories; verify disabled options are unselectable and produce no files
+- [x] 9.4 Implement the START/progress screen (percentage bar, ETA, cancel control); verify progress UI test updates and cancel works mid-run
+- [x] 9.5 Implement the player/mixer view with per-track dropdown (export audio, export MIDI, analysis) and the mix-export option; verify menu options render with unavailable entries disabled + explained
+- [x] 9.6 Implement the editable color palette with persistence and reset; verify palette round-trip and immediate-apply tests pass
+- [x] 9.7 Implement settings screen and distinct error-message surfaces for all 10 error classes; verify each class renders its distinct message
 
 ## 10. Observability
 
